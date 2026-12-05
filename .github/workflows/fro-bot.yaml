@@ -355,6 +355,7 @@ jobs:
               || vars.FRO_BOT_MODEL
             }}
           opencode-config: ${{ secrets.OPENCODE_CONFIG }}
+          systematic-config: ${{ vars.FRO_BOT_SYSTEMATIC_CONFIG }}
           # The daily pass and dispatched prompts deliver fixes as branch + PR; the
           # default (auto -> working-dir) discards them. Other events stay on auto.
           output-mode: >-
