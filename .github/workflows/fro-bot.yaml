@@ -348,11 +348,20 @@ jobs:
         with:
           github-token: ${{ secrets.FRO_BOT_PAT }}
           auth-json: ${{ secrets.OPENCODE_AUTH_JSON }}
+          # One expression, mutually exclusive tiers; each tier falls back to
+          # FRO_BOT_MODEL inside its own condition, so an unset tier variable
+          # never hands the choice to another tier.
           model: >-
             ${{
-              (github.event_name == 'pull_request' && vars.FRO_BOT_REVIEW_MODEL)
-              || ((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && vars.FRO_BOT_SCHEDULE_MODEL)
-              || vars.FRO_BOT_MODEL
+              (github.event_name == 'pull_request'
+                && (vars.FRO_BOT_REVIEW_MODEL || vars.FRO_BOT_MODEL))
+              || ((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+                && (vars.FRO_BOT_SCHEDULE_MODEL || vars.FRO_BOT_MODEL))
+              || (github.event_name != 'pull_request'
+                && github.event_name != 'schedule'
+                && github.event_name != 'workflow_dispatch'
+                && vars.FRO_BOT_MODEL)
+              || ''
             }}
           opencode-config: ${{ secrets.OPENCODE_CONFIG }}
           systematic-config: ${{ vars.FRO_BOT_SYSTEMATIC_CONFIG }}
