@@ -1,0 +1,13 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      // Tabs of the Voussoir browser (https://github.com/marcusrbrown/voussoir). Needs the app in /Applications, open, with
+      // Settings > Agents turned on. Without it the server is listed as failed and nothing else changes.
+      "voussoir": {
+        "type": "local",
+        "command": ["/Applications/Voussoir.app/Contents/MacOS/Voussoir", "--mcp"]
+      }
+    }
+  }
+}
