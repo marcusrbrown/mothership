@@ -2,11 +2,15 @@
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
     "servers": {
-      // Tabs of the Voussoir browser (https://github.com/marcusrbrown/voussoir). Needs the app in /Applications, open, with
-      // Settings > Agents turned on. Without it the server is listed as failed and nothing else changes.
+      // Tabs of the Voussoir browser (https://github.com/marcusrbrown/voussoir), if it is in /Applications. Nothing gets
+      // through until Settings > Agents is on in the app. Then agents here can read any page in the tabs, also where the
+      // user is signed in, except in profiles hidden there.
       "voussoir": {
         "type": "local",
-        "command": ["/Applications/Voussoir.app/Contents/MacOS/Voussoir", "--mcp"]
+        "command": [
+          "/Applications/Voussoir.app/Contents/MacOS/Voussoir",
+          "--mcp"
+        ]
       }
     }
   }
