@@ -20,7 +20,11 @@ const CONTROL_CHAR_RE = /\p{Cc}/u;
 const wireStringSchema = z
   .string()
   .min(1)
-  .max(256)
+  // Not .max(256): zod 4.6+ counts code points there, which would double the
+  // budget for astral characters.
+  .refine((value) => value.length <= 256, {
+    message: "must be at most 256 UTF-16 code units",
+  })
   .refine((value) => value.trim().length > 0, {
     message: "must not be blank",
   })
