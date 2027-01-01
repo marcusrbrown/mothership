@@ -295,7 +295,13 @@ describe("bus facade (space-bus /core smoke)", () => {
     expect(bad.ok).toBe(false);
   });
 
-  test("installed @fro.bot/space-bus package is pinned to exactly 0.15.0", async () => {
+  test("installed @fro.bot/space-bus matches the exact version in package.json", async () => {
+    const manifest = JSON.parse(
+      await Bun.file(`${import.meta.dir}/../../package.json`).text(),
+    ) as { dependencies: Record<string, string> };
+    const pinned = manifest.dependencies["@fro.bot/space-bus"];
+    expect(pinned).toMatch(/^\d+\.\d+\.\d+$/);
+
     // package.json isn't in the package's `exports` map, so resolve it via
     // the filesystem (through the resolvable `./core` entrypoint) rather
     // than an import assertion, which `tsc`/bundler moduleResolution can't
@@ -308,7 +314,7 @@ describe("bus facade (space-bus /core smoke)", () => {
     const pkg = JSON.parse(await Bun.file(pkgPath).text()) as {
       version: string;
     };
-    expect(pkg.version).toBe("0.15.0");
+    expect(pkg.version).toBe(pinned as string);
   });
 
   test("all required runtime facade exports are functions", async () => {
